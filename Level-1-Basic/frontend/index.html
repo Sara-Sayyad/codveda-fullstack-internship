@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Management System</h1>
+
+        <h2>Add New Student</h2>
+
+        <form id="studentForm">
+            <input type="text" id="name" placeholder="Enter student name" required>
+
+            <input type="text" id="course" placeholder="Enter course" required>
+
+            <button type="submit">Add Student</button>
+        </form>
+
+        <h2>Student List</h2>
+
+        <div id="studentList">
+            Loading students...
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
