@@ -1,32 +1,44 @@
 
 const express = require("express");
+const db = require("./db");
 
 const app = express();
 const PORT = 3000;
 
+// Middleware
 app.use(express.json());
 app.use(express.static("frontend"));
 
-// Temporary student data
-let students = [
-    { id: 1, name: "Sara", course: "BBA(CA)" },
-    { id: 2, name: "Ayesha", course: "BCA" }
-];
-
 // 1. GET - Display all students
 app.get("/students", (req, res) => {
-    res.json(students);
+    const sql = "SELECT * FROM students";
+
+    db.query(sql, (err, results) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+
+        res.json(results);
+    });
 });
 
 // 2. GET - Display one student
 app.get("/students/:id", (req, res) => {
-    const student = students.find(s => s.id === Number(req.params.id));
+    const sql = "SELECT * FROM students WHERE id = ?";
 
-    if (!student) {
-        return res.status(404).json({ message: "Student not found" });
-    }
+    db.query(sql, [req.params.id], (err, results) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
 
-    res.json(student);
+        if (results.length === 0) {
+            return res.status(404).json({
+                message: "Student not found"
+            });
+        }
+
+        res.json(results[0]);
+    });
 });
 
 // 3. POST - Add a student
@@ -34,49 +46,88 @@ app.post("/students", (req, res) => {
     const { name, course } = req.body;
 
     if (!name || !course) {
-        return res.status(400).json({ message: "Name and course are required" });
+        return res.status(400).json({
+            message: "Name and course are required"
+        });
     }
 
-    const newStudent = {
-        id: students.length ? Math.max(...students.map(s => s.id)) + 1 : 1,
-        name,
-        course
-    };
+    const sql = "INSERT INTO students (name, course) VALUES (?, ?)";
 
-    students.push(newStudent);
-    res.status(201).json(newStudent);
+    db.query(sql, [name, course], (err, result) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+
+        res.status(201).json({
+            id: result.insertId,
+            name,
+            course
+        });
+    });
 });
 
 // 4. PUT - Update a student
 app.put("/students/:id", (req, res) => {
-    const student = students.find(s => s.id === Number(req.params.id));
-
-    if (!student) {
-        return res.status(404).json({ message: "Student not found" });
-    }
-
     const { name, course } = req.body;
 
     if (!name || !course) {
-        return res.status(400).json({ message: "Name and course are required" });
+        return res.status(400).json({
+            message: "Name and course are required"
+        });
     }
 
-    student.name = name;
-    student.course = course;
+    const sql = "UPDATE students SET name = ?, course = ? WHERE id = ?";
 
-    res.json(student);
+    db.query(sql, [name, course, req.params.id], (err) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+
+        // Check whether the student exists
+        db.query(
+            "SELECT * FROM students WHERE id = ?",
+            [req.params.id],
+            (selectErr, results) => {
+                if (selectErr) {
+                    return res.status(500).json({
+                        error: selectErr.message
+                    });
+                }
+
+                if (results.length === 0) {
+                    return res.status(404).json({
+                        message: "Student not found"
+                    });
+                }
+
+                res.json({
+                    message: "Student updated successfully",
+                    student: results[0]
+                });
+            }
+        );
+    });
 });
 
 // 5. DELETE - Delete a student
 app.delete("/students/:id", (req, res) => {
-    const index = students.findIndex(s => s.id === Number(req.params.id));
+    const sql = "DELETE FROM students WHERE id = ?";
 
-    if (index === -1) {
-        return res.status(404).json({ message: "Student not found" });
-    }
+    db.query(sql, [req.params.id], (err, result) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
 
-    students.splice(index, 1);
-    res.json({ message: "Student deleted successfully" });
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Student not found"
+            });
+        }
+
+        res.json({
+            message: "Student deleted successfully"
+        });
+    });
 });
 
 // Start server
