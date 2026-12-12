@@ -1,0 +1,235 @@
+
+/* ==============================
+   GLOBAL STYLING
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+header {
+  background: #263b80;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h1 {
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+
+header p {
+  color: #e0e7ff;
+}
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+main {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.form-section,
+.student-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #263b80;
+}
+
+/* ==============================
+   FORMS AND INPUTS
+============================== */
+
+form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+  padding: 12px 20px;
+  background: #263b80;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #18295e;
+}
+
+.delete-btn {
+  background: #dc3545;
+}
+
+.delete-btn:hover {
+  background: #b02a37;
+}
+
+/* ==============================
+   STUDENT TABLE
+============================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background: #eef1fa;
+  color: #263b80;
+}
+
+/* ==============================
+   LOGIN AND SIGNUP PAGES
+============================== */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f9;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.auth-card h1 {
+  color: #263b80;
+  margin-bottom: 10px;
+}
+
+.auth-card p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-card input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.auth-card form button {
+  width: 100%;
+  background: #263b80;
+}
+
+.auth-card form button:hover {
+  background: #18295e;
+}
+
+.auth-card p button {
+  background: none;
+  color: #263b80;
+  padding: 5px;
+  font-weight: bold;
+}
+
+.auth-card p button:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.error-message {
+  color: #dc3545 !important;
+}
+
+.success-message {
+  color: #198754 !important;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+  form {
+    flex-direction: column;
+  }
+
+  input,
+  form button {
+    width: 100%;
+  }
+
+  .student-section {
+    overflow-x: auto;
+  }
+
+  .auth-card {
+    padding: 25px 20px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+}

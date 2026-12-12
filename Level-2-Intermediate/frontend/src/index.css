@@ -1,0 +1,58 @@
+
+/* Global Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Remove default Vite heading styles */
+
+h1,
+h2,
+h3,
+p {
+  font-family: Arial, sans-serif;
+  letter-spacing: normal;
+}
+
+/* Form elements */
+
+input,
+button {
+  font-family: Arial, sans-serif;
+}
+
+/* Prevent unwanted default button styling */
+
+button {
+  cursor: pointer;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  body {
+    overflow-x: hidden;
+  }
+}
