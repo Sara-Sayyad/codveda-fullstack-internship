@@ -1,0 +1,276 @@
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6fb;
+  color: #252b42;
+}
+
+.app-container {
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  background: linear-gradient(135deg, #5146d8, #8174f2);
+  color: white;
+  padding: 35px 20px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+/* Main Layout */
+.main-content {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* Dashboard */
+.dashboard-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #6558e8, #9388fa);
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-card h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.dashboard-card h1 {
+  font-size: 38px;
+  margin-bottom: 5px;
+}
+
+.dashboard-card p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Form and Students Sections */
+.form-section,
+.students-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.form-section h2,
+.students-section h2 {
+  font-size: 21px;
+  margin-bottom: 20px;
+  color: #37345f;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9dce8;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #6558e8;
+  box-shadow: 0 0 0 3px rgba(101, 88, 232, 0.12);
+}
+
+/* Buttons */
+button {
+  border: none;
+  padding: 11px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+form button[type="submit"] {
+  background: #6558e8;
+  color: white;
+}
+
+form button[type="submit"]:hover {
+  background: #4c40c9;
+}
+
+.cancel-btn {
+  background: #e8e8ee;
+  color: #333;
+}
+
+/* Search */
+.search-input {
+  margin-bottom: 18px;
+  border: 1px solid #d9dce8;
+  background: #fafaff;
+}
+
+/* Messages */
+.message {
+  background: #edf7ef;
+  color: #26743b;
+  padding: 12px;
+  border-radius: 7px;
+  margin-bottom: 15px;
+}
+
+/* Student Table */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e9eaf0;
+  font-size: 14px;
+}
+
+th {
+  background: #f3f2ff;
+  color: #5146d8;
+  font-weight: 700;
+}
+
+tr:hover {
+  background: #fafaff;
+}
+
+/* Edit and Delete */
+.edit-btn {
+  background: #e7f0ff;
+  color: #2563b9;
+  margin-right: 7px;
+}
+
+.delete-btn {
+  background: #ffe8e8;
+  color: #d33333;
+}
+
+.edit-btn:hover {
+  background: #d3e4ff;
+}
+
+.delete-btn:hover {
+  background: #ffd3d3;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.pagination button {
+  background: #f0efff;
+  color: #5146d8;
+  border: 1px solid #dedbff;
+  min-width: 38px;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #dedbff;
+}
+
+.pagination button:disabled {
+  background: #eeeeee;
+  color: #999999;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.pagination button.active-page {
+  background: #6558e8;
+  color: white;
+  border-color: #6558e8;
+}
+
+.page-info {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 500px) {
+  .app-container {
+    padding: 15px 10px;
+  }
+
+  .header {
+    padding: 25px 15px;
+  }
+
+  .form-section,
+  .students-section {
+    padding: 18px;
+  }
+
+  .pagination {
+    gap: 5px;
+  }
+
+  .pagination button {
+    padding: 9px 12px;
+  }
+}
